@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Cashew House — Artisan Roasted Cashews & Nut Treats</title>
+<meta name="description" content="Cashew House hand-roasts small-batch cashews, spiced blends, and silky cashew butter every week. Order your favourites today." />
+<meta property="og:title" content="Cashew House — Artisan Roasted Cashews & Nut Treats" />
+<meta property="og:description" content="Small-batch roasted cashews, spiced blends, and silky cashew butter, made fresh every week." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1723466998040-78d7e2ef6d72?auto=format&fit=crop&w=1200&h=630&q=80" />
+<meta property="og:type" content="website" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  // ── Supabase client (shared across all Cashew House pages) ──
+  var SUPABASE_URL = 'https://ywaoxmxgdmjtznzfuwge.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3YW94bXhnZG1qdHpuemZ1d2dlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2NDE0OTcsImV4cCI6MjA5ODIxNzQ5N30.K3xFsgInKh8qpoIQqkwNQs3Sr4WqUW8R1Nab4F_pZg0';
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --cream:#F7F2E9; --sand:#EDE2CC; --sand-dark:#E1D2AE;
+    --clay:#B9703F; --clay-light:#D08F5E; --ink:#2A2420; --ink-soft:#4A4138;
+    --olive:#6B6650; --bg-dark:#211C18; --card-dark:#2A241F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink);
+    transition:background .5s,color .5s; overflow-x:hidden;
+  }
+  body.dark{ background:var(--bg-dark); color:var(--cream); }
+  h1,h2,h3,.display{ font-family:'Fraunces',serif; }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  ::selection{ background:var(--clay); color:var(--cream); }
+  :focus-visible{ outline:2px solid var(--clay); outline-offset:3px; border-radius:4px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .skip-link{
+    position:fixed; top:-50px; left:16px; z-index:300; background:var(--ink); color:var(--cream);
+    padding:10px 18px; border-radius:999px; transition:top .2s;
+  }
+  .skip-link:focus{ top:16px; }
+
+  .container{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .eyebrow{ display:inline-block; font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; color:var(--clay); font-weight:600; margin-bottom:1rem; }
+
+  /* Loader */
+  #loader{
+    position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center;
+    background:var(--cream); transition:opacity .6s ease, visibility .6s;
+  }
+  body.dark #loader{ background:var(--bg-dark); }
+  #loader.hide{ opacity:0; visibility:hidden; }
+  .loader-ring{
+    width:48px; height:48px; border-radius:50%; border:2px solid var(--clay); border-top-color:transparent;
+    animation:spin 1.1s linear infinite; margin:0 auto 16px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* Nav */
+  header.nav-wrap{ position:fixed; top:16px; left:0; right:0; z-index:100; padding:0 16px; opacity:0; transform:translateY(-30px); transition:opacity .8s ease, transform .8s ease; }
+  header.nav-wrap.show{ opacity:1; transform:translateY(0); }
+  nav.glass{
+    max-width:980px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px; border-radius:999px; background:rgba(247,242,233,.65); backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.4); box-shadow:0 8px 32px rgba(42,36,32,.12); transition:box-shadow .3s, background .3s;
+  }
+  body.dark nav.glass{ background:rgba(33,28,24,.55); border-color:rgba(255,255,255,.08); }
+  nav.glass.scrolled{ box-shadow:0 20px 60px -20px rgba(42,36,32,.25); }
+  .logo{ font-size:1.15rem; }
+  .nav-links{ display:flex; gap:2rem; font-size:.9rem; color:var(--ink-soft); list-style:none; }
+  body.dark .nav-links{ color:rgba(238,229,212,.9); }
+  .nav-links a{ position:relative; }
+  .nav-links a::after{ content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:var(--clay); transition:width .25s; }
+  .nav-links a:hover{ color:var(--clay); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-actions{ display:flex; align-items:center; gap:1rem; }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px; }
+  .nav-toggle span{ display:block; width:20px; height:2px; background:currentColor; margin:4px 0; transition:.3s; }
+  .mobile-menu{ display:none; max-width:980px; margin:8px auto 0; padding:20px; border-radius:24px; background:rgba(247,242,233,.85); backdrop-filter:blur(14px); }
+  body.dark .mobile-menu{ background:rgba(33,28,24,.85); }
+  .mobile-menu.open{ display:block; }
+  .mobile-menu ul{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .mobile-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+
+  /* WhatsApp floating button */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:200; display:flex; align-items:center;
+  }
+  .wa-float a{
+    display:flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:50%;
+    background:#25D366; box-shadow:0 14px 36px -10px rgba(37,211,102,.55), 0 4px 14px rgba(42,36,32,.18);
+    transition:transform .25s cubic-bezier(.4,1.6,.5,1), box-shadow .25s;
+  }
+  .wa-float a:hover{ transform:translateY(-3px) scale(1.05); box-shadow:0 18px 42px -8px rgba(37,211,102,.6), 0 6px 16px rgba(42,36,32,.2); }
+  .wa-float a:active{ transform:scale(.96); }
+  .wa-float svg{ width:30px; height:30px; }
+  .wa-pulse{
+    position:absolute; inset:0; border-radius:50%; background:#25D366; opacity:.55;
+    animation:waPulse 2.2s ease-out infinite;
+  }
+  @keyframes waPulse{
+    0%{ transform:scale(1); opacity:.55; }
+    100%{ transform:scale(1.9); opacity:0; }
+  }
+  .wa-tooltip{
+    position:absolute; right:70px; top:50%; transform:translateY(-50%) translateX(6px);
+    background:var(--ink); color:var(--cream); font-size:.8rem; font-weight:500; white-space:nowrap;
+    padding:9px 16px; border-radius:999px; box-shadow:0 10px 30px -8px rgba(42,36,32,.3);
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+  }
+  body.dark .wa-tooltip{ background:var(--cream); color:var(--ink); }
+  .wa-tooltip::after{
+    content:''; position:absolute; right:-5px; top:50%; transform:translateY(-50%); width:10px; height:10px;
+    background:inherit; border-radius:2px; rotate:45deg;
+  }
+  .wa-float:hover .wa-tooltip{ opacity:1; transform:translateY(-50%) translateX(0); }
+  .wa-float.wa-clicked .wa-tooltip{ display:none; }
+  @media (max-width:768px){
+    .wa-float{ right:16px; bottom:16px; }
+    .wa-float a{ width:52px; height:52px; }
+    .wa-float svg{ width:27px; height:27px; }
+    .wa-tooltip{ display:none; }
+  }
+
+  @media (max-width:768px){
+    .nav-links, .nav-actions{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* Theme toggle */
+  .theme-toggle{
+    width:44px; height:24px; border-radius:999px; background:rgba(42,36,32,.1); position:relative; border:none; cursor:pointer;
+  }
+  body.dark .theme-toggle{ background:rgba(247,242,233,.15); }
+  .theme-toggle .knob{
+    position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:var(--clay);
+    transition:transform .3s cubic-bezier(.4,1.6,.5,1); box-shadow:0 1px 3px rgba(0,0,0,.2);
+  }
+  body.dark .theme-toggle .knob{ transform:translateX(20px); }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px;
+    padding:14px 28px; font-size:.875rem; font-weight:500; letter-spacing:.02em; border:none; cursor:pointer;
+    position:relative; overflow:hidden; transition:transform .25s, box-shadow .25s, background .25s, color .25s;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-solid{ background:var(--ink); color:var(--cream); }
+  .btn-solid:hover{ background:var(--clay); box-shadow:0 20px 60px -20px rgba(42,36,32,.25); }
+  body.dark .btn-solid{ background:var(--cream); color:var(--ink); }
+  body.dark .btn-solid:hover{ background:var(--clay-light); }
+  .btn-outline{ background:transparent; border:1px solid rgba(42,36,32,.3); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--clay); color:var(--clay); }
+  body.dark .btn-outline{ border-color:rgba(247,242,233,.3); color:var(--cream); }
+  .btn-sm{ padding:10px 20px; font-size:.75rem; }
+  .ripple{
+    position:absolute; border-radius:999px; background:rgba(255,255,255,.55); transform:scale(0);
+    animation:rippleAnim .6s linear; pointer-events:none;
+  }
+  @keyframes rippleAnim{ to{ transform:scale(4); opacity:0; } }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(36px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.1s; }
+  .reveal-delay-2{ transition-delay:.2s; }
+  .reveal-delay-3{ transition-delay:.3s; }
+  .reveal-delay-4{ transition-delay:.4s; }
+
+  /* Hero */
+  .hero{ position:relative; padding:150px 0 100px; overflow:hidden; }
+  .blob{ position:absolute; border-radius:60% 40% 55% 45% / 45% 55% 40% 60%; filter:blur(40px); pointer-events:none; }
+  .blob-1{ top:-130px; left:-160px; width:480px; height:480px; background:rgba(237,226,204,.8); }
+  body.dark .blob-1{ background:rgba(107,102,80,.18); }
+  .blob-2{ top:30%; right:-130px; width:420px; height:420px; background:rgba(208,143,94,.3); }
+  .blob-3{ bottom:-80px; left:22%; width:300px; height:300px; background:rgba(225,210,174,.6); }
+  body.dark .blob-3{ background:rgba(42,36,32,.4); }
+
+  .hero-grid{ position:relative; display:grid; grid-template-columns:1fr; gap:60px; align-items:center; transition:gap .6s cubic-bezier(.22,1,.36,1); }
+  @media (min-width:900px){ .hero-grid{ grid-template-columns:1fr 1fr; transition:grid-template-columns .6s cubic-bezier(.22,1,.36,1), gap .6s; } }
+
+  /* Hero text hide during spin */
+  .hero-copy{
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .hero-copy.hide-text{
+    opacity:0; transform:translateX(-40px); pointer-events:none;
+  }
+
+  /* Orbit fullscreen during spin */
+  .orbit-section-wrap{
+    transition: transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .hero-grid.orbit-fullscreen{
+    gap:0;
+  }
+  @media (min-width:900px){
+    .hero-grid.orbit-fullscreen{ grid-template-columns:0fr 1fr; }
+  }
+  .orbit-wrap{
+    transition: transform .6s cubic-bezier(.22,1,.36,1), width .6s cubic-bezier(.22,1,.36,1), height .6s cubic-bezier(.22,1,.36,1);
+  }
+  .orbit-section-wrap.orbit-big .orbit-wrap{
+    transform: scale(1.35);
+  }
+
+  /* Mobile fullscreen overlay — dark screen, info on top, orbit below */
+  .orbit-fullscreen-overlay{
+    display:none; position:fixed; inset:0; z-index:300;
+    background:var(--bg-dark);
+    flex-direction:column; align-items:center; justify-content:space-between;
+    overflow-y:auto; padding:52px 16px 24px;
+    gap:0;
+  }
+  .orbit-fullscreen-overlay.active{ display:flex; }
+
+  /* Product info block at top */
+  .orbit-fullscreen-overlay .mob-dish-info{
+    width:100%; max-width:400px; text-align:center; flex-shrink:0;
+    padding:0 8px;
+  }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-name{
+    font-family:'Fraunces',serif; font-size:1.25rem; color:var(--clay); margin-bottom:.2rem;
+  }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-price{
+    font-family:'Fraunces',serif; font-size:1.1rem; color:var(--clay); margin-bottom:.5rem;
+  }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-desc{
+    font-size:.82rem; color:rgba(237,226,204,.8); line-height:1.5; margin-bottom:.75rem;
+  }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-order-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    padding:10px 22px; border-radius:999px; border:none; cursor:pointer;
+    background:var(--clay); color:#fff; font-size:.82rem; font-weight:600;
+    box-shadow:0 6px 20px -6px rgba(185,112,63,.55);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-order-btn:active{ transform:scale(.96); }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-order-btn svg{ width:16px; height:16px; flex-shrink:0; }
+  .orbit-fullscreen-overlay .mob-dish-info .dp-order-btn.ordered{ background:var(--olive); }
+
+  /* Orbit wheel container with arrows on sides */
+  .orbit-fullscreen-overlay .orbit-wrap-container{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    width:100%; flex-shrink:0; flex:1; min-height:0;
+    padding:0;
+  }
+
+  /* Orbit wheel in overlay — sized to fit remaining space */
+  .orbit-fullscreen-overlay .orbit-wrap{
+    width:min(260px, 68vw); height:min(260px, 68vw);
+    transform:none !important; flex-shrink:0; overflow:visible;
+  }
+  .orbit-fullscreen-overlay .orbit-plate{ width:min(138px,36vw); height:min(138px,36vw); }
+  .orbit-fullscreen-overlay .orbit-plate-img{ width:min(110px,29vw); height:min(110px,29vw); }
+  .orbit-fullscreen-overlay .orbit-ring{ width:min(236px,62vw); height:min(236px,62vw); }
+  .orbit-fullscreen-overlay .orbit-item-inner{ width:44px; height:44px; }
+
+  /* Arrows on left/right sides of orbit, hugging the ring */
+  .orbit-fullscreen-overlay .orbit-controls-row{ display:contents; }
+  .orbit-fullscreen-overlay .orbit-controls-row .orbit-control{
+    position:absolute !important; top:50% !important; bottom:auto !important;
+    transform:translateY(-50%) !important;
+    width:40px; height:40px;
+    background:rgba(247,242,233,.12); color:var(--cream);
+    box-shadow:none;
+  }
+  .orbit-fullscreen-overlay .orbit-controls-row .orbit-control-left{
+    left:calc(50% - min(168px, 40vw)) !important; right:auto !important;
+  }
+  .orbit-fullscreen-overlay .orbit-controls-row .orbit-control-right{
+    right:calc(50% - min(168px, 40vw)) !important; left:auto !important;
+  }
+  .orbit-fullscreen-overlay .orbit-controls-row .orbit-control:hover{
+    background:rgba(247,242,233,.2); color:var(--clay);
+    transform:translateY(-50%) scale(1.06) !important;
+  }
+  .orbit-fullscreen-overlay .orbit-controls-row .orbit-control:active{
+    transform:translateY(-50%) scale(.92) !important;
+  }
+
+  /* Close button */
+  .overlay-close-btn{
+    position:fixed; top:14px; right:14px; z-index:310;
+    width:40px; height:40px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(247,242,233,.15); color:var(--cream);
+    display:none; align-items:center; justify-content:center;
+    font-size:1.1rem; font-weight:700;
+    transition:transform .2s, background .2s;
+    backdrop-filter:blur(6px);
+  }
+  .overlay-close-btn:active{ transform:scale(.92); }
+  .overlay-close-btn.visible{ display:flex; }
+
+  @media (min-width:900px){
+    .orbit-fullscreen-overlay{ display:none !important; }
+    .overlay-close-btn{ display:none !important; }
+  }
+  .hero h1{ font-size:3rem; line-height:1.05; }
+  @media (min-width:768px){ .hero h1{ font-size:4.5rem; } }
+  .hero h1 .accent{ color:var(--clay); }
+  .hero p.lead{ margin-top:1.5rem; max-width:420px; color:var(--ink-soft); font-size:1.1rem; line-height:1.6; text-align:justify; }
+  body.dark .hero p.lead{ color:rgba(237,226,204,.8); }
+  .hero-cta{ margin-top:2.2rem; display:flex; gap:1.2rem; flex-wrap:wrap; }
+
+  /* Orbit gallery */
+  .orbit-section-wrap{ display:flex; flex-direction:column; align-items:center; }
+  #dishPopoverSlot{ width:100%; display:flex; justify-content:center; }
+  .orbit-wrap{ position:relative; width:480px; height:480px; max-width:100%; margin:0 auto; overflow:visible; }
+  .orbit-plate{
+    position:absolute; inset:0; margin:auto; width:256px; height:256px; border-radius:50%;
+    background:linear-gradient(135deg,var(--sand),var(--sand-dark)); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 20px 60px -20px rgba(42,36,32,.25);
+  }
+  .orbit-plate-img{
+    width:208px; height:208px; border-radius:50%; overflow:hidden; border:4px solid var(--cream);
+    box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 28px 8px rgba(185,112,63,.6);
+    animation:plateGlow 2.2s ease-in-out infinite;
+  }
+  body.dark .orbit-plate-img{ border-color:var(--ink); }
+  @keyframes plateGlow{
+    0%,100%{ box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 28px 8px rgba(185,112,63,.6); }
+    50%{ box-shadow:0 0 0 7px rgba(185,112,63,.5), 0 0 44px 14px rgba(185,112,63,.85); }
+  }
+  .orbit-plate-img img{ width:100%; height:100%; object-fit:cover; }
+  @keyframes floatY{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+  .orbit-ring{ position:absolute; inset:0; margin:auto; width:440px; height:440px; border-radius:50%; border:1px dashed rgba(185,112,63,.3); }
+  .orbit-rotator{ position:absolute; inset:0; width:100%; height:100%; transition:transform .6s cubic-bezier(.22,1,.36,1); }
+  .orbit-item{ position:absolute; left:50%; top:50%; }
+  .orbit-item-inner{
+    width:80px; height:80px; border-radius:50%; overflow:hidden; border:2px solid var(--cream);
+    box-shadow:0 8px 32px rgba(42,36,32,.12); transform:translate(-50%,-50%); transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  body.dark .orbit-item-inner{ border-color:var(--ink); }
+  .orbit-item-inner:hover{ transform:translate(-50%,-50%) scale(1.15); }
+  .orbit-item-inner img{ width:100%; height:100%; object-fit:cover; }
+  .orbit-item-inner.active{
+    border-color:var(--clay);
+    box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 24px 6px rgba(185,112,63,.65), 0 8px 32px rgba(42,36,32,.12);
+    transform:translate(-50%,-50%) scale(1.18);
+    animation:dishGlow 1.8s ease-in-out infinite;
+  }
+  .orbit-item-inner.active:hover{ transform:translate(-50%,-50%) scale(1.18); }
+  @keyframes dishGlow{
+    0%,100%{ box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 24px 6px rgba(185,112,63,.65), 0 8px 32px rgba(42,36,32,.12); }
+    50%{ box-shadow:0 0 0 6px rgba(185,112,63,.5), 0 0 36px 12px rgba(185,112,63,.85), 0 8px 32px rgba(42,36,32,.12); }
+  }
+  /* Once the orbit has been interacted with, freeze the pulsing glow instead of looping it forever */
+  .orbit-wrap.no-anim .orbit-plate-img{
+    animation:none; box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 28px 8px rgba(185,112,63,.6);
+  }
+  .orbit-wrap.no-anim .orbit-item-inner.active{
+    animation:none; box-shadow:0 0 0 4px rgba(185,112,63,.35), 0 0 24px 6px rgba(185,112,63,.65), 0 8px 32px rgba(42,36,32,.12);
+  }
+  .orbit-control{
+    position:absolute; top:auto; bottom:-64px; transform:none; display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; border-radius:50%; color:#9a9388; background:#ffffff;
+    border:none; box-shadow:0 6px 16px rgba(42,36,32,.14); cursor:pointer;
+    transition:background .25s, color .25s, transform .2s, box-shadow .25s; z-index:5;
+  }
+  .orbit-control-left{ left:calc(50% - 220px); }
+  .orbit-control-right{ left:calc(50% + 176px); }
+  .orbit-control:hover{ background:#fbfaf8; color:var(--clay); box-shadow:0 8px 22px rgba(42,36,32,.18); transform:scale(1.06); }
+  .orbit-control:active{ transform:scale(.92); }
+  body.dark .orbit-control{ background:#f3ead9; color:#8c8275; }
+  body.dark .orbit-control:hover{ color:var(--clay); }
+  .orbit-control svg{ width:16px; height:16px; }
+
+  /* Dish info popover */
+  #dishPopover{
+    position:absolute; left:0; top:50%; transform:translate(-108%,-50%);
+    z-index:20; background:transparent; color:var(--ink); border-radius:1rem;
+    padding:1.25rem 1.5rem; box-shadow:none;
+    width:230px; text-align:center; display:none;
+    border:none;
+  }
+  body.dark #dishPopover{ background:transparent; }
+  #dishPopover .dp-name{ font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:.35rem; color:var(--clay); }
+  #dishPopover .dp-price{ color:var(--clay); font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:.5rem; }
+  #dishPopover .dp-desc{ font-size:.85rem; color:var(--clay); line-height:1.5; }
+  body.dark #dishPopover .dp-desc{ color:var(--clay); }
+  #dishPopover .dp-close{
+    margin-top:.85rem; border:none; background:none; color:var(--clay);
+    font-size:.8rem; cursor:pointer; text-decoration:underline; padding:0; opacity:.8;
+  }
+  #dishPopover .dp-actions{
+    display:flex; flex-direction:column; gap:.55rem; margin-top:1rem;
+  }
+  #dishPopover .dp-order-btn{
+    display:flex; align-items:center; justify-content:center; gap:.45rem;
+    width:100%; padding:10px 16px; border-radius:999px; border:none; cursor:pointer;
+    background:var(--clay); color:#fff; font-size:.82rem; font-weight:600; letter-spacing:.02em;
+    box-shadow:0 6px 20px -6px rgba(185,112,63,.55);
+    transition:transform .2s cubic-bezier(.4,1.6,.5,1), box-shadow .2s, background .2s;
+  }
+  #dishPopover .dp-order-btn:hover{
+    background:var(--clay-light); transform:translateY(-2px); box-shadow:0 10px 28px -8px rgba(185,112,63,.6);
+  }
+  #dishPopover .dp-order-btn:active{ transform:scale(.96); }
+  #dishPopover .dp-order-btn svg{ width:16px; height:16px; flex-shrink:0; }
+  #dishPopover .dp-order-btn.ordered{
+    background:var(--olive); box-shadow:0 6px 20px -6px rgba(107,102,80,.45);
+  }
+
+  @media (min-width:1100px){
+    #dishPopover{ width:250px; padding:1.4rem 1.6rem; transform:translate(-118%,-50%); }
+  }
+
+  /* On tablet/mobile: popover renders below orbit as a normal flow card */
+  @media (max-width:899px){
+    .orbit-wrap{ margin-bottom:24px; overflow:visible; order:2; }
+    #dishPopoverSlot{ margin-top:0; margin-bottom:24px; order:1; }
+    #dishPopover{
+      position:static !important; transform:none !important;
+      left:auto !important; top:auto !important; bottom:auto !important;
+      width:min(320px,90vw); margin:0 auto;
+    }
+  }
+
+  /* Full menu modal */
+  #menuModal{
+    position:fixed; inset:0; z-index:400; display:none;
+    background:rgba(42,36,32,.55); backdrop-filter:blur(6px);
+    padding:5vh 20px; overflow-y:auto;
+  }
+  #menuModal.open{ display:block; }
+  .menu-modal-panel{
+    max-width:980px; margin:0 auto; background:var(--cream); border-radius:1.5rem;
+    padding:2.5rem 2rem 3rem; position:relative; box-shadow:0 40px 100px -30px rgba(0,0,0,.5);
+    animation:menuPanelIn .35s cubic-bezier(.22,1,.36,1);
+  }
+  body.dark .menu-modal-panel{ background:var(--bg-dark); }
+  @keyframes menuPanelIn{ from{ opacity:0; transform:translateY(18px) scale(.98); } to{ opacity:1; transform:translateY(0) scale(1); } }
+  .menu-modal-header{ text-align:center; margin-bottom:2rem; }
+  .menu-modal-header h2{ font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:.4rem; }
+  .menu-modal-header p{ color:var(--olive); font-size:.9rem; }
+  body.dark .menu-modal-header p{ color:rgba(247,242,233,.65); }
+  .menu-modal-close{
+    position:absolute; top:1.25rem; right:1.25rem; width:38px; height:38px; border-radius:50%;
+    border:none; background:var(--sand); color:var(--ink); font-size:1.1rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:background .2s, color .2s, transform .2s;
+  }
+  .menu-modal-close:hover{ background:var(--clay); color:var(--cream); transform:rotate(90deg); }
+  body.dark .menu-modal-close{ background:var(--card-dark); color:var(--cream); }
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:1.5rem;
+  }
+  .menu-card{
+    background:var(--sand); border-radius:1.1rem; overflow:hidden; display:flex; flex-direction:column;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .menu-card:hover{ transform:translateY(-4px); box-shadow:0 16px 36px -14px rgba(42,36,32,.25); }
+  body.dark .menu-card{ background:var(--card-dark); }
+  .menu-card-img{ width:100%; aspect-ratio:1/1; overflow:hidden; }
+  .menu-card-img img{ width:100%; height:100%; object-fit:cover; }
+  .menu-card-body{ padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; flex:1; }
+  .menu-card-top{ display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; margin-bottom:.5rem; }
+  .menu-card-name{ font-family:'Fraunces',serif; font-size:1.05rem; line-height:1.25; }
+  .menu-card-price{ font-family:'Fraunces',serif; color:var(--clay); font-size:1rem; white-space:nowrap; }
+  .menu-card-desc{ font-size:.82rem; color:var(--olive); line-height:1.5; flex:1; margin-bottom:1rem; }
+  body.dark .menu-card-desc{ color:rgba(247,242,233,.65); }
+  .menu-card-order{
+    display:flex; align-items:center; justify-content:center; gap:.45rem;
+    width:100%; padding:10px 14px; border-radius:999px; border:none; cursor:pointer;
+    background:var(--clay); color:#fff; font-size:.8rem; font-weight:600; letter-spacing:.02em;
+    box-shadow:0 6px 20px -6px rgba(185,112,63,.5);
+    transition:transform .2s cubic-bezier(.4,1.6,.5,1), box-shadow .2s, background .2s;
+  }
+  .menu-card-order:hover{ background:var(--clay-light); transform:translateY(-2px); box-shadow:0 10px 28px -8px rgba(185,112,63,.6); }
+  .menu-card-order:active{ transform:scale(.96); }
+  .menu-card-order svg{ width:15px; height:15px; flex-shrink:0; }
+  .menu-card-order.ordered{ background:var(--olive); box-shadow:0 6px 20px -6px rgba(107,102,80,.45); }
+
+  @media (max-width:540px){
+    .menu-modal-panel{ padding:2.2rem 1.2rem 2.5rem; border-radius:1.1rem; }
+    .menu-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; }
+  }
+
+  @media (max-width:540px){
+    .orbit-control{
+      top:50%; bottom:auto; transform:translateY(-50%);
+      width:38px; height:38px;
+    }
+    .orbit-control:hover{ transform:translateY(-50%) scale(1.06); }
+    .orbit-control:active{ transform:translateY(-50%) scale(.92); }
+    .orbit-control-left{ left:calc(50% - 185px); }
+    .orbit-control-right{ left:auto; right:calc(50% - 185px); }
+  }
+  @media (max-width:540px){
+    .orbit-wrap{ width:340px; height:340px; }
+    .orbit-plate{ width:190px; height:190px; }
+    .orbit-plate-img{ width:150px; height:150px; }
+    .orbit-ring{ width:310px; height:310px; }
+    .orbit-item-inner{ width:56px; height:56px; }
+  }
+
+  /* Section heading */
+  .section{ padding:90px 0; position:relative; }
+  .section-title{ font-size:2.4rem; line-height:1.1; max-width:560px; }
+  @media (min-width:768px){ .section-title{ font-size:3rem; } }
+  .section-desc{ margin-top:1rem; max-width:560px; color:var(--ink-soft); font-size:1.05rem; line-height:1.6; }
+  body.dark .section-desc{ color:rgba(237,226,204,.8); }
+  .center{ text-align:center; margin-left:auto; margin-right:auto; }
+
+  /* Categories */
+  .cat-grid{ margin-top:3.2rem; display:grid; grid-template-columns:1fr; gap:24px; }
+  @media (min-width:768px){ .cat-grid{ grid-template-columns:repeat(3,1fr); } }
+  .cat-card{ position:relative; border-radius:2rem; overflow:hidden; height:420px; box-shadow:0 20px 60px -20px rgba(42,36,32,.25); transition:transform .35s; }
+  .cat-card:hover{ transform:translateY(-8px); }
+  .cat-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+  .cat-card:hover img{ transform:scale(1.1); }
+  .cat-overlay{ position:absolute; inset:0; background:linear-gradient(to top, rgba(42,36,32,.85), rgba(42,36,32,.1) 60%, transparent); }
+  .cat-text{ position:absolute; left:0; right:0; bottom:0; padding:28px; color:var(--cream); }
+  .cat-text .time{ font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; color:rgba(237,226,204,.9); }
+  .cat-text h3{ font-size:1.8rem; margin-top:.4rem; }
+  .cat-text p{ margin-top:.5rem; max-width:80%; font-size:.85rem; color:rgba(237,226,204,.8); opacity:0; transition:opacity .3s; }
+  .cat-card:hover .cat-text p{ opacity:1; }
+
+  /* Dishes */
+  .dish-grid{ margin-top:3.5rem; display:grid; grid-template-columns:1fr; gap:28px; }
+  @media (min-width:640px){ .dish-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1024px){ .dish-grid{ grid-template-columns:repeat(4,1fr); } }
+  .dish-card{
+    position:relative; border-radius:1.5rem; padding:16px; background:rgba(255,255,255,.7);
+    box-shadow:0 8px 32px rgba(42,36,32,.12); transition:transform .3s, box-shadow .3s;
+    animation:floatY 6s ease-in-out infinite;
+  }
+  body.dark .dish-card{ background:rgba(42,36,32,.5); }
+  .dish-card:hover{ transform:translateY(-10px); box-shadow:0 20px 60px -20px rgba(42,36,32,.25); }
+  .dish-tag{ position:absolute; right:24px; top:24px; z-index:2; background:var(--clay); color:var(--cream); font-size:.65rem; text-transform:uppercase; letter-spacing:.05em; padding:4px 12px; border-radius:999px; }
+  .dish-img{ position:relative; height:175px; border-radius:1rem; overflow:hidden; }
+  .dish-img img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .dish-card:hover .dish-img img{ transform:scale(1.1); }
+  .dish-info{ margin-top:1rem; }
+  .dish-row{ display:flex; align-items:center; justify-content:space-between; }
+  .dish-row h3{ font-size:1.1rem; }
+  .dish-row .price{ color:var(--clay); font-family:'Fraunces',serif; }
+  .dish-desc{ margin-top:.25rem; font-size:.85rem; color:var(--ink-soft); }
+  body.dark .dish-desc{ color:rgba(237,226,204,.7); }
+
+  /* Chef special */
+  .chef-panel{ border-radius:2.5rem; background:var(--ink); overflow:hidden; }
+  body.dark .chef-panel{ background:#1a1612; }
+  .chef-grid{ display:grid; grid-template-columns:1fr; gap:40px; align-items:center; padding:32px; }
+  @media (min-width:768px){ .chef-grid{ grid-template-columns:1fr 1fr; padding:56px; } }
+  .chef-copy h2{ font-size:2.2rem; line-height:1.2; color:var(--cream); }
+  @media (min-width:768px){ .chef-copy h2{ font-size:2.8rem; } }
+  .chef-copy p{ margin-top:1.5rem; max-width:420px; color:rgba(237,226,204,.7); line-height:1.6; }
+  .chef-cta{ margin-top:2rem; display:flex; align-items:center; gap:1.2rem; }
+  .chef-price{ font-family:'Fraunces',serif; font-size:1.6rem; color:var(--clay-light); }
+  .chef-img-wrap{ width:300px; height:300px; margin:0 auto; border-radius:50%; overflow:hidden; box-shadow:0 0 0 16px rgba(247,242,233,.08); }
+  @media (min-width:768px){ .chef-img-wrap{ width:380px; height:380px; } }
+  .chef-img-wrap img{ width:100%; height:100%; object-fit:cover; }
+
+  /* Testimonials */
+  .test-grid{ margin-top:3.5rem; display:grid; grid-template-columns:1fr; gap:24px; }
+  @media (min-width:768px){ .test-grid{ grid-template-columns:repeat(3,1fr); } }
+  .test-card{ border-radius:1.5rem; padding:28px; background:rgba(247,242,233,.65); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.4); box-shadow:0 8px 32px rgba(42,36,32,.12); }
+  body.dark .test-card{ background:rgba(33,28,24,.55); border-color:rgba(255,255,255,.08); }
+  .stars{ color:var(--clay); margin-bottom:1rem; letter-spacing:2px; }
+  .test-quote{ font-family:'Fraunces',serif; font-size:1.1rem; line-height:1.4; }
+  .test-foot{ margin-top:1.5rem; display:flex; align-items:center; gap:.75rem; }
+  .test-avatar{ width:44px; height:44px; border-radius:50%; overflow:hidden; }
+  .test-avatar img{ width:100%; height:100%; object-fit:cover; }
+  .test-name{ font-size:.875rem; font-weight:500; }
+  .test-role{ font-size:.75rem; color:var(--ink-soft); }
+  body.dark .test-role{ color:rgba(237,226,204,.6); }
+
+  /* Gallery */
+  .gal-grid{ margin-top:3.5rem; display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (min-width:768px){ .gal-grid{ grid-template-columns:repeat(3,1fr); } }
+  .gal-item{ position:relative; border-radius:1.2rem; overflow:hidden; box-shadow:0 8px 32px rgba(42,36,32,.12); height:230px; }
+  @media (min-width:768px){ .gal-item{ height:290px; } }
+  .gal-item.big{ grid-column:span 2; grid-row:span 2; }
+  @media (min-width:768px){ .gal-item.big{ grid-column:span 1; } }
+  .gal-item img{ width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+  .gal-item:hover img{ transform:scale(1.1); }
+  .gal-cap{ position:absolute; inset:0; display:flex; align-items:flex-end; padding:16px; background:linear-gradient(to top, rgba(42,36,32,.7), transparent); opacity:0; transition:opacity .3s; }
+  .gal-item:hover .gal-cap{ opacity:1; }
+  .gal-cap span{ color:var(--cream); font-size:.8rem; }
+
+  /* Footer */
+  footer{ padding:90px 24px 40px; }
+  .footer-panel{ max-width:1180px; margin:0 auto; border-radius:2.5rem; background:var(--ink); color:var(--cream); padding:56px 32px; }
+  body.dark .footer-panel{ background:#1a1612; }
+  @media (min-width:768px){ .footer-panel{ padding:56px; } }
+  .footer-grid{ display:grid; grid-template-columns:1fr; gap:48px; }
+  @media (min-width:768px){ .footer-grid{ grid-template-columns:1.3fr 1fr 1fr 1fr; } }
+  .footer-grid h3{ font-size:1.8rem; }
+  .footer-grid p{ margin-top:1rem; max-width:280px; color:rgba(237,226,204,.7); font-size:.9rem; line-height:1.6; }
+  .footer-col h4{ font-size:.7rem; text-transform:uppercase; letter-spacing:.25em; color:var(--clay-light); margin-bottom:1rem; }
+  .footer-col ul{ list-style:none; display:flex; flex-direction:column; gap:.5rem; font-size:.9rem; color:rgba(237,226,204,.75); }
+  .footer-bottom{ margin-top:3.5rem; border-top:1px solid rgba(247,242,233,.1); padding-top:1.5rem; display:flex; flex-direction:column; gap:1rem; align-items:center; justify-content:space-between; font-size:.75rem; color:rgba(237,226,204,.5); }
+  @media (min-width:768px){ .footer-bottom{ flex-direction:row; } }
+  .footer-bottom a:hover{ color:var(--cream); }
+  .footer-links{ display:flex; gap:1.5rem; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--cream); }
+  ::-webkit-scrollbar-thumb{ background:var(--clay-light); border-radius:8px; }
+  body.dark ::-webkit-scrollbar-track{ background:var(--bg-dark); }
+
+  /* ── Mobile-first enhancements ── */
+  @media (max-width:480px){
+    /* Container padding tighter on small screens */
+    .container{ padding:0 16px; }
+
+    /* Hero */
+    .hero{ padding:110px 0 80px; }
+    .hero-grid{ gap:40px; }
+    .hero h1{ font-size:2.2rem; }
+    .hero p.lead{ font-size:1rem; max-width:100%; }
+    .hero-cta{ gap:.8rem; }
+    .hero-cta .btn{ width:100%; justify-content:center; }
+
+    /* Orbit – already has 540px rule, add tighter 380px rule */
+    .orbit-wrap{ width:290px; height:290px; }
+    .orbit-plate{ width:160px; height:160px; }
+    .orbit-plate-img{ width:128px; height:128px; }
+    .orbit-ring{ width:264px; height:264px; }
+    .orbit-item-inner{ width:46px; height:46px; }
+    .orbit-control{ top:50%; bottom:auto; transform:translateY(-50%); width:36px; height:36px; }
+    .orbit-control:hover{ transform:translateY(-50%) scale(1.06); }
+    .orbit-control:active{ transform:translateY(-50%) scale(.92); }
+    .orbit-control-left{ left:calc(50% - 158px); }
+    .orbit-control-right{ left:auto; right:calc(50% - 158px); }
+
+    /* Sections */
+    .section{ padding:60px 0; }
+    .section-title{ font-size:1.9rem; }
+    .section-desc{ font-size:.95rem; }
+
+    /* Cat cards */
+    .cat-card{ height:320px; border-radius:1.4rem; }
+    .cat-text h3{ font-size:1.5rem; }
+
+    /* Dish grid single column already, reduce padding */
+    .dish-grid{ gap:18px; margin-top:2rem; }
+
+    /* Chef panel */
+    .chef-grid{ padding:24px; gap:28px; }
+    .chef-copy h2{ font-size:1.8rem; }
+    .chef-img-wrap{ width:220px; height:220px; }
+    .chef-cta{ flex-direction:column; align-items:flex-start; gap:.8rem; }
+
+    /* Testimonials */
+    .test-grid{ gap:16px; margin-top:2rem; }
+
+    /* Gallery */
+    .gal-grid{ gap:10px; }
+    .gal-item{ height:170px; border-radius:.9rem; }
+    .gal-item.big{ height:200px; }
+
+    /* Footer */
+    footer{ padding:48px 12px 28px; }
+    .footer-panel{ border-radius:1.6rem; padding:32px 20px; }
+    .footer-grid h3{ font-size:1.4rem; }
+    .footer-bottom{ font-size:.7rem; }
+
+    /* Buttons full-width on very small screens */
+    .btn{ padding:12px 22px; font-size:.82rem; }
+
+    /* Nav logo size */
+    .logo{ font-size:1rem; }
+  }
+
+  @media (max-width:768px){
+    /* Tap targets - larger touch areas */
+    .orbit-item-inner{ min-width:44px; min-height:44px; }
+    .orbit-control{ min-width:44px; min-height:44px; }
+
+    /* Cat card text always visible on mobile (no hover) */
+    .cat-text p{ opacity:1; }
+    .cat-card:hover .cat-text p{ opacity:1; }
+
+    /* Gallery caption always visible on mobile */
+    .gal-cap{ opacity:1; }
+
+    /* Disable float animation on mobile for perf */
+    .dish-card{ animation:none; }
+
+    /* Hero padding from nav */
+    .hero{ padding:120px 0 70px; }
+
+    /* Footer grid single column */
+    .footer-grid{ gap:32px; }
+
+    /* WhatsApp button - ensure it doesn't overlap content */
+    .wa-float{ bottom:20px; right:16px; }
+  }
+
+  /* Smooth tap highlight removal */
+  button, a{ -webkit-tap-highlight-color:transparent; }
+
+  /* Prevent text overflow on small screens */
+  h1,h2,h3,p{ word-break:break-word; overflow-wrap:break-word; }
+
+  /* ── Promo Banner ── */
+  .promo-banner-section{ width:100%; padding:0 clamp(16px,5vw,80px) 40px; margin-top:100px; background:var(--cream); overflow:hidden; }
+  body.dark .promo-banner-section{ background:var(--bg-dark); }
+  .promo-slider{ position:relative; overflow:hidden; border-radius:1.4rem; box-shadow:none; }
+  .promo-track{ display:flex; transition:transform .6s cubic-bezier(.22,1,.36,1); will-change:transform; }
+  .promo-slide{
+    min-width:100%; width:100%; height:clamp(220px,40vw,500px); position:relative; overflow:hidden; flex-shrink:0;
+    display:flex; align-items:flex-end;
+  }
+  .promo-slide-bg{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .promo-slide:hover .promo-slide-bg{ transform:scale(1.04); }
+  .promo-slide-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(20,14,10,.82) 0%, rgba(20,14,10,.3) 55%, rgba(20,14,10,.05) 100%);
+  }
+  .promo-slide-content{
+    position:relative; z-index:2; padding:28px 36px; width:100%;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+  }
+  .promo-text{ flex:1; }
+  .promo-tag{ font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--clay-light); margin-bottom:6px; font-weight:600; }
+  .promo-headline{ font-family:'Fraunces',serif; font-size:clamp(1.4rem,3.5vw,2.2rem); color:#fff; line-height:1.15; margin-bottom:6px; }
+  .promo-sub{ font-size:.82rem; color:rgba(255,255,255,.7); max-width:380px; line-height:1.5; }
+  .promo-badge{
+    flex-shrink:0; background:rgba(255,255,255,.15); border:2px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:10px 22px; color:#fff; font-family:'Fraunces',serif;
+    font-size:1.1rem; font-weight:500; white-space:nowrap; backdrop-filter:blur(8px);
+    align-self:flex-end;
+  }
+  .promo-dots{ display:flex; justify-content:center; gap:7px; margin-top:14px; }
+  .promo-dot{ width:7px; height:7px; border-radius:50%; background:rgba(42,36,32,.25); border:none; cursor:pointer; padding:0; transition:background .2s,transform .2s; }
+  body.dark .promo-dot{ background:rgba(255,255,255,.3); }
+  .promo-dot.active{ background:var(--clay); transform:scale(1.3); }
+  body.dark .promo-dot.active{ background:#fff; }
+  .promo-arrows{ display:flex; justify-content:center; gap:10px; margin-top:10px; }
+  .promo-arrow{ width:34px; height:34px; border-radius:50%; border:1.5px solid rgba(42,36,32,.15); background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--ink); transition:background .2s,border-color .2s; }
+  .promo-arrow:hover{ background:var(--clay); border-color:var(--clay); color:#fff; }
+  @media(max-width:600px){
+    .promo-banner-section{ margin-top:80px; padding:0 0 32px; }
+    .promo-slider{ border-radius:0; }
+    .promo-slide{ border-radius:0; }
+    .promo-slide-overlay{ background:linear-gradient(to top, rgba(20,14,10,.88) 0%, rgba(20,14,10,.35) 60%, rgba(20,14,10,.05) 100%); }
+    .promo-slide-content{ padding:16px 20px; flex-direction:row; align-items:flex-end; gap:10px; }
+    .promo-headline{ font-size:1.15rem; }
+    .promo-sub{ display:none; }
+    .promo-badge{ padding:6px 14px; font-size:.85rem; white-space:nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div id="loader"><div><div class="loader-ring"></div><div class="display" style="text-align:center;font-size:1.1rem;">Cashew House</div></div></div>
+
+<header class="nav-wrap" id="navWrap">
+  <nav class="glass" id="navBar">
+    <a href="#top" class="logo display">Cashew House</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="order.html">Order</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false"><span class="knob"></span></button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="order.html">Order</a></li>
+    </ul>
+    <div class="mobile-bottom">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode"><span class="knob"></span></button>
+
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Promo Banner -->
+  <section class="promo-banner-section reveal" id="promoBannerSection">
+    <div class="promo-slider" id="promoSlider">
+      <div class="promo-track" id="promoTrack"></div>
+    </div>
+    <div class="promo-dots" id="promoDots"></div>
+    <button id="promoLeft" style="display:none" aria-label="Previous"></button>
+    <button id="promoRight" style="display:none" aria-label="Next"></button>
+  </section>
+
+  <section class="hero" id="top">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="container hero-grid">
+      <div class="reveal in hero-copy">
+        <span class="eyebrow">Small-batch cashews, est. 2014</span>
+        <h1>Taste the<br><span class="accent">art of slow</span><br>roasting</h1>
+        <p class="lead">Cashew House is a small-batch nut roastery built around hand-selected kernels, patient roasting, and flavours designed to slow you down with every handful.</p>
+        <div class="hero-cta">
+          <button class="btn btn-outline" id="viewMenuBtn">View menu</button>
+        </div>
+      </div>
+
+      <div class="orbit-section-wrap">
+        <div id="dishPopoverSlot"></div>
+        <div class="orbit-wrap reveal in">
+          <div class="orbit-ring"></div>
+          <div class="orbit-plate">
+            <div class="orbit-plate-img">
+              <img src="https://images.unsplash.com/photo-1573555657105-47a0bb37c3ea?auto=format&fit=crop&w=600&h=600&q=80" alt="Signature roasted cashews, our featured blend" loading="eager" />
+            </div>
+          </div>
+          <div class="orbit-rotator" id="orbitRotator"></div>
+          <button class="orbit-control orbit-control-left" id="orbitLeft" type="button" aria-label="Rotate gallery left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <button class="orbit-control orbit-control-right" id="orbitRight" type="button" aria-label="Rotate gallery right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Full menu modal -->
+  <div id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+    <div class="menu-modal-panel">
+      <button class="menu-modal-close" id="menuModalClose" aria-label="Close menu">&#x2715;</button>
+      <div class="menu-modal-header">
+        <span class="eyebrow">Cashew House</span>
+        <h2 id="menuModalTitle" class="display">Our cashews</h2>
+        <p>Six small-batch blends, roasted fresh each week.</p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-panel reveal">
+    <div class="footer-grid">
+      <div>
+        <h3 class="display">Cashew House</h3>
+        <p>A small-batch cashew roastery, built around hand-selected kernels and patient roasting.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul><li>14 Pemberton Lane</li><li>London, E2 7HJ</li><li>Mon – Sat, 9AM – 6PM</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul><li>hello@cashewhouse.co</li><li>+44 20 7946 0958</li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul><li>Instagram</li><li>Pinterest</li><li>The Newsletter</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Cashew House. All rights reserved.</p>
+      <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="worker.html">Staff</a><a href="admin.html">Admin</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile fullscreen orbit overlay -->
+<div class="orbit-fullscreen-overlay" id="mobileOrbitOverlay">
+  <!-- orbit-wrap will be moved here on mobile -->
+</div>
+<button class="overlay-close-btn" id="overlayCloseBtn" aria-label="Close fullscreen">&#x2715;</button>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Loader
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 900);
+  });
+
+  // Nav show on load + scroll shadow
+  setTimeout(function(){ document.getElementById('navWrap').classList.add('show'); }, 1100);
+  var navBar = document.getElementById('navBar');
+  window.addEventListener('scroll', function(){
+    navBar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); });
+  });
+
+  // Theme toggle (persisted)
+  function applyTheme(dark){
+    document.body.classList.toggle('dark', dark);
+    document.getElementById('themeToggle').setAttribute('aria-pressed', dark);
+    localStorage.setItem('eh-theme', dark ? 'dark' : 'light');
+  }
+  (function initTheme(){
+    var stored = localStorage.getItem('eh-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored ? stored === 'dark' : prefersDark);
+  })();
+  function toggleTheme(){ applyTheme(!document.body.classList.contains('dark')); }
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+  document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
+  // Ripple buttons
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 2;
+      var span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = span.style.height = size + 'px';
+      span.style.left = (e.clientX - rect.left - size/2) + 'px';
+      span.style.top = (e.clientY - rect.top - size/2) + 'px';
+      btn.appendChild(span);
+      setTimeout(function(){ span.remove(); }, 650);
+    });
+  });
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // Orbit dish gallery — products now loaded from Supabase
+  async function fetchProductsFromSupabase(){
+    try{
+      var res = await sb.from('products').select('*').order('id', { ascending:true });
+      if(res.error) throw res.error;
+      return (res.data||[]).filter(function(p){ return p.status==='active'; }).map(function(p){
+        return { name:p.name, price:p.price, desc:p.desc||'', img:p.img||'' };
+      });
+    }catch(e){ console.error('Supabase products fetch failed:', e); return []; }
+  }
+  function fallbackDishes(){
+    return [
+      { name: 'Classic Roasted Cashews',     price: '£6.50', desc: 'Whole cashew kernels slow-roasted in small batches until deep golden and crisp, finished with a light touch of sea salt.', img: 'https://images.unsplash.com/photo-1573555657105-47a0bb37c3ea?auto=format&fit=crop&w=500&h=500&q=80' },
+      { name: 'Rosemary & Sea Salt Cashews', price: '£7.50', desc: 'Oven-roasted cashews tossed in fresh rosemary, flaky sea salt, cracked pepper and a hint of garlic.', img: 'https://images.unsplash.com/photo-1509912760195-4f6cfd8cce2c?auto=format&fit=crop&w=500&h=500&q=80' },
+      { name: 'Masala Spiced Cashews',       price: '£7.50', desc: 'Crunchy roasted cashews coated in a warm masala blend with a squeeze of lime for a bold, addictive snack.', img: 'https://images.unsplash.com/photo-1633536705550-c06044327482?auto=format&fit=crop&w=500&h=500&q=80' },
+      { name: 'Smooth Cashew Butter',        price: '£9.50', desc: 'Slow-stone-ground cashews blended to a silky spread — no added sugar, no palm oil, just pure cashew.', img: 'https://images.unsplash.com/photo-1580750882617-9ee40463d9f8?auto=format&fit=crop&w=500&h=500&q=80' },
+      { name: 'Jumbo Whole Cashews',         price: '£12',   desc: 'Extra-large W180-grade cashew kernels, lightly roasted. Sold by the jar, perfect for gifting or snacking.', img: 'https://images.unsplash.com/photo-1729704316432-a2c05221ffd9?auto=format&fit=crop&w=500&h=500&q=80' },
+      { name: 'Raw Cashew Nuts (1kg)',       price: '£14',   desc: 'Premium raw cashew kernels, unsalted and unroasted, ideal for baking or blending into cashew milk.', img: 'https://images.unsplash.com/photo-1723466998040-78d7e2ef6d72?auto=format&fit=crop&w=500&h=500&q=80' }
+    ];
+  }
+  var allDishes = [];
+  var orbitDishes = [];
+  var rotator = document.getElementById('orbitRotator');
+
+  async function initOrbitAndBanners(){
+  allDishes = await fetchProductsFromSupabase();
+  if(allDishes.length===0) allDishes = fallbackDishes();
+  orbitDishes = allDishes.slice(0, 7);
+  var radius = window.innerWidth < 400 ? 110 : window.innerWidth < 540 ? 150 : 230;
+  var angleStep = 360 / orbitDishes.length;
+  var angleOffset = angleStep / 2; // shifts ring so one dish always lands exactly at the top
+  orbitDishes.forEach(function(dish, i){
+    var angle = angleStep * i + angleOffset;
+    var item = document.createElement('div');
+    item.className = 'orbit-item';
+    item.style.transform = 'rotate(' + angle + 'deg) translate(' + radius + 'px) rotate(-' + angle + 'deg)';
+    var inner = document.createElement('div');
+    inner.className = 'orbit-item-inner';
+    var img = document.createElement('img');
+    img.src = dish.img;
+    img.alt = dish.name;
+    img.loading = 'lazy';
+    inner.appendChild(img);
+    item.appendChild(inner);
+    rotator.appendChild(item);
+    dish._innerEl = inner;
+  });
+
+  // Dish info popover
+  var dishPopover = document.createElement('div');
+  dishPopover.id = 'dishPopover';
+
+  function placeDishPopover(){
+    // Skip repositioning if mobile overlay is active (popover already inside overlay)
+    var overlay = document.getElementById('mobileOrbitOverlay');
+    if(overlay && overlay.classList.contains('active')) return;
+    var slot = document.getElementById('dishPopoverSlot');
+    if(window.innerWidth > 899){
+      document.querySelector('.orbit-wrap').appendChild(dishPopover);
+    } else {
+      if(slot) slot.appendChild(dishPopover);
+    }
+  }
+  placeDishPopover();
+  window.addEventListener('resize', function(){ if(!isFullscreen) placeDishPopover(); });
+
+  // Saved orders (session storage)
+  function getSavedOrders(){ try{ return JSON.parse(sessionStorage.getItem('eh-orders') || '[]'); } catch(e){ return []; } }
+  function saveOrder(dish){ var orders = getSavedOrders(); orders.push({ name:dish.name, price:dish.price, desc:dish.desc, time:new Date().toISOString() }); sessionStorage.setItem('eh-orders', JSON.stringify(orders)); }
+
+  function buildWhatsAppURL(dish){
+    var waNumber = '442079460958';
+    var msg = '🌰 *Order from Cashew House*\n\n' +
+      '*Item:* ' + dish.name + '\n' +
+      '*Price:* ' + dish.price + '\n' +
+      '*Description:* ' + dish.desc + '\n\n' +
+      'I\'d like to order this. Please confirm my order!';
+    return 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+  }
+
+  // Full menu modal
+  var menuModal = document.getElementById('menuModal');
+  var menuGrid = document.getElementById('menuGrid');
+  var viewMenuBtn = document.getElementById('viewMenuBtn');
+  var menuModalClose = document.getElementById('menuModalClose');
+  var waIconSVG = '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.002 3C9.107 3 3.504 8.6 3.504 15.5c0 2.43.69 4.7 1.884 6.63L3 29l7.06-2.34a12.45 12.45 0 0 0 5.942 1.51h.005c6.894 0 12.497-5.6 12.497-12.5C28.504 8.6 22.901 3 16.002 3Z" fill="#fff"/><path d="M22.06 18.18c-.33-.165-1.95-.96-2.252-1.07-.302-.11-.522-.165-.742.165-.22.33-.852 1.07-1.044 1.29-.192.22-.385.247-.715.082-.33-.164-1.392-.513-2.652-1.636-.98-.874-1.642-1.954-1.834-2.284-.192-.33-.02-.508.144-.672.148-.147.33-.385.495-.577.165-.192.22-.33.33-.55.11-.22.055-.412-.027-.577-.082-.165-.742-1.788-1.017-2.448-.268-.642-.54-.555-.742-.565l-.632-.011c-.22 0-.577.082-.879.412-.302.33-1.154 1.128-1.154 2.75 0 1.623 1.182 3.19 1.347 3.41.165.22 2.327 3.554 5.638 4.984.788.34 1.403.543 1.882.695.79.252 1.51.216 2.078.131.634-.095 1.95-.797 2.225-1.567.275-.77.275-1.43.193-1.567-.082-.137-.302-.22-.633-.385Z" fill="#128C7E"/></svg>';
+
+  function buildMenuGrid(){
+    menuGrid.innerHTML = '';
+    allDishes.forEach(function(dish, i){
+      var card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML =
+        '<div class="menu-card-img"><img src="' + dish.img + '" alt="' + dish.name + '" loading="lazy"></div>' +
+        '<div class="menu-card-body">' +
+          '<div class="menu-card-top">' +
+            '<span class="menu-card-name">' + dish.name + '</span>' +
+            '<span class="menu-card-price">' + dish.price + '</span>' +
+          '</div>' +
+          '<p class="menu-card-desc">' + dish.desc + '</p>' +
+          '<button class="menu-card-order" data-idx="' + i + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Order Now</button>' +
+        '</div>';
+      menuGrid.appendChild(card);
+    });
+
+    menuGrid.querySelectorAll('.menu-card-order').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var dish = allDishes[parseInt(btn.getAttribute('data-idx'), 10)];
+        saveOrder(dish);
+        window.location.href = 'order.html?item=' + encodeURIComponent(dish.name);
+      });
+    });
+  }
+
+  function openMenuModal(){
+    buildMenuGrid();
+    menuModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenuModal(){
+    menuModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if(viewMenuBtn) viewMenuBtn.addEventListener('click', openMenuModal);
+  if(menuModalClose) menuModalClose.addEventListener('click', closeMenuModal);
+  menuModal.addEventListener('click', function(e){ if(e.target === menuModal) closeMenuModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menuModal.classList.contains('open')) closeMenuModal(); });
+
+  function showDishInfo(dish){
+    dishPopover.innerHTML =
+      '<div class="dp-name">' + dish.name + '</div>' +
+      '<div class="dp-price">' + dish.price + '</div>' +
+      '<div class="dp-desc">' + dish.desc + '</div>' +
+      '<div class="dp-actions">' +
+        '<button class="dp-order-btn" id="dishOrderBtn">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>' +
+          'Order Now' +
+        '</button>' +
+      '</div>' +
+      '<button class="dp-close" id="dishPopoverClose">Close</button>';
+
+    dishPopover.style.display = 'block';
+
+    document.getElementById('dishPopoverClose').addEventListener('click', function(){
+      exitFullscreen();
+    });
+
+    document.getElementById('dishOrderBtn').addEventListener('click', function(){
+      saveOrder(dish);
+      window.location.href = 'order.html?item=' + encodeURIComponent(dish.name);
+    });
+  }
+
+  // Manual orbit rotation (left/right buttons)
+  var orbitAngle = 0;
+  var step = angleStep;
+  var innerEls = rotator.querySelectorAll('.orbit-item-inner');
+  var isSpinning = false;
+
+  function applyOrbitRotation(){
+    rotator.style.transform = 'rotate(' + orbitAngle + 'deg)';
+    innerEls.forEach(function(el){
+      el.style.transform = 'translate(-50%,-50%) rotate(' + (-orbitAngle) + 'deg)';
+    });
+    updateFrontDish();
+  }
+
+  var isFullscreen = false;
+  var isMobile = function(){ return window.innerWidth < 900; };
+
+  function buildMobDishInfo(dish){
+    var div = document.createElement('div');
+    div.className = 'mob-dish-info';
+    div.id = 'mobDishInfo';
+    div.innerHTML =
+      '<div class="dp-name">' + dish.name + '</div>' +
+      '<div class="dp-price">' + dish.price + '</div>' +
+      '<div class="dp-desc">' + dish.desc + '</div>' +
+      '<button class="dp-order-btn" id="mobOrderBtn">' +
+        '<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M16.002 3C9.107 3 3.504 8.6 3.504 15.5c0 2.43.69 4.7 1.884 6.63L3 29l7.06-2.34a12.45 12.45 0 0 0 5.942 1.51h.005c6.894 0 12.497-5.6 12.497-12.5C28.504 8.6 22.901 3 16.002 3Z" fill="#fff"/><path d="M22.06 18.18c-.33-.165-1.95-.96-2.252-1.07-.302-.11-.522-.165-.742.165-.22.33-.852 1.07-1.044 1.29-.192.22-.385.247-.715.082-.33-.164-1.392-.513-2.652-1.636-.98-.874-1.642-1.954-1.834-2.284-.192-.33-.02-.508.144-.672.148-.147.33-.385.495-.577.165-.192.22-.33.33-.55.11-.22.055-.412-.027-.577-.082-.165-.742-1.788-1.017-2.448-.268-.642-.54-.555-.742-.565l-.632-.011c-.22 0-.577.082-.879.412-.302.33-1.154 1.128-1.154 2.75 0 1.623 1.182 3.19 1.347 3.41.165.22 2.327 3.554 5.638 4.984.788.34 1.403.543 1.882.695.79.252 1.51.216 2.078.131.634-.095 1.95-.797 2.225-1.567.275-.77.275-1.43.193-1.567-.082-.137-.302-.22-.633-.385Z" fill="#128C7E"/></svg>' +
+        'Order on WhatsApp' +
+      '</button>';
+    document.getElementById('mobOrderBtn', div);
+    // wire order button
+    setTimeout(function(){
+      var btn = document.getElementById('mobOrderBtn');
+      if(btn) btn.addEventListener('click', function(){
+        saveOrder(dish);
+        btn.classList.add('ordered');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"></polyline></svg> Order sent!';
+        setTimeout(function(){ window.open(buildWhatsAppURL(dish), '_blank', 'noopener'); }, 350);
+      });
+    }, 0);
+    return div;
+  }
+
+  function updateMobDishInfo(dish){
+    var existing = document.getElementById('mobDishInfo');
+    if(existing){ existing.parentNode.replaceChild(buildMobDishInfo(dish), existing); }
+  }
+
+  function enterFullscreen(){
+    isFullscreen = true;
+    if(isMobile()){
+      var overlay = document.getElementById('mobileOrbitOverlay');
+      var orbitWrap = document.querySelector('.orbit-wrap');
+      var closeBtn = document.getElementById('overlayCloseBtn');
+      // Move actual buttons out of orbit-wrap into controls-row (no cloning needed)
+      var leftBtn = document.getElementById('orbitLeft');
+      var rightBtn = document.getElementById('orbitRight');
+      var controlsRow = document.createElement('div');
+      controlsRow.className = 'orbit-controls-row';
+      controlsRow.id = 'mobileControlsRow';
+      controlsRow.appendChild(leftBtn);
+      controlsRow.appendChild(rightBtn);
+      overlay.innerHTML = '';
+      // order: info top, then orbit+arrows in a relative container
+      var infoDiv = buildMobDishInfo(orbitDishes[0]); // will be updated after rotate
+      var orbitContainer = document.createElement('div');
+      orbitContainer.className = 'orbit-wrap-container';
+      orbitContainer.appendChild(orbitWrap);
+      orbitContainer.appendChild(controlsRow);
+      overlay.appendChild(infoDiv);
+      overlay.appendChild(orbitContainer);
+      overlay.classList.add('active');
+      closeBtn.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    } else {
+      var heroGrid = document.querySelector('.hero-grid');
+      var heroCopy = document.querySelector('.hero-copy');
+      var orbitSectionWrap = document.querySelector('.orbit-section-wrap');
+      heroCopy.classList.add('hide-text');
+      heroGrid.classList.add('orbit-fullscreen');
+      orbitSectionWrap.classList.add('orbit-big');
+    }
+  }
+
+  function exitFullscreen(){
+    isFullscreen = false;
+    if(isMobile()){
+      var overlay = document.getElementById('mobileOrbitOverlay');
+      var orbitSectionWrap = document.querySelector('.orbit-section-wrap');
+      var closeBtn = document.getElementById('overlayCloseBtn');
+      // Move orbit-wrap back
+      var orbitWrap = overlay.querySelector('.orbit-wrap');
+      var leftBtn = document.getElementById('orbitLeft');
+      var rightBtn = document.getElementById('orbitRight');
+      if(orbitWrap) orbitSectionWrap.appendChild(orbitWrap);
+      // restore buttons back inside orbit-wrap (their original home)
+      if(orbitWrap && leftBtn) orbitWrap.appendChild(leftBtn);
+      if(orbitWrap && rightBtn) orbitWrap.appendChild(rightBtn);
+      // restore dishPopover slot
+      var dishPopoverSlot = document.getElementById('dishPopoverSlot');
+      if(dishPopoverSlot) dishPopoverSlot.innerHTML = '';
+      overlay.classList.remove('active');
+      closeBtn.classList.remove('visible');
+      document.body.style.overflow = '';
+      dishPopover.style.display = 'none';
+    } else {
+      var heroGrid = document.querySelector('.hero-grid');
+      var heroCopy = document.querySelector('.hero-copy');
+      var orbitSectionWrap = document.querySelector('.orbit-section-wrap');
+      orbitSectionWrap.classList.remove('orbit-big');
+      heroGrid.classList.remove('orbit-fullscreen');
+      heroCopy.classList.remove('hide-text');
+      dishPopover.style.display = 'none';
+    }
+  }
+
+  // Overlay close button
+  document.getElementById('overlayCloseBtn').addEventListener('click', function(){
+    exitFullscreen();
+  });
+
+  function spinOrbit(){
+    if(isSpinning) return;
+    isSpinning = true;
+    var orbitWrapEl = document.querySelector('.orbit-wrap');
+    if(orbitWrapEl) orbitWrapEl.classList.add('no-anim');
+    applyOrbitRotation();
+    isSpinning = false;
+  }
+  function updateFrontDish(){
+    var target = 270; // top (12 o'clock) position
+    var bestIndex = 0;
+    var bestDiff = Infinity;
+    orbitDishes.forEach(function(dish, i){
+      var angle = ((angleStep * i + angleOffset + orbitAngle) % 360 + 360) % 360;
+      var diff = Math.min(Math.abs(angle - target), 360 - Math.abs(angle - target));
+      if (diff < bestDiff) { bestDiff = diff; bestIndex = i; }
+    });
+    orbitDishes.forEach(function(dish){
+      if(dish._innerEl){ dish._innerEl.classList.remove('active'); }
+    });
+    if(orbitDishes[bestIndex]._innerEl){
+      orbitDishes[bestIndex]._innerEl.classList.add('active');
+    }
+    var plateImg = document.querySelector('.orbit-plate-img img');
+    if(plateImg){
+      plateImg.src = orbitDishes[bestIndex].img;
+      plateImg.alt = orbitDishes[bestIndex].name;
+    }
+    showDishInfo(orbitDishes[bestIndex]);
+  }
+  document.getElementById('orbitRight').addEventListener('click', function(){
+    orbitAngle += step;
+    spinOrbit();
+  });
+  document.getElementById('orbitLeft').addEventListener('click', function(){
+    orbitAngle -= step;
+    spinOrbit();
+  });
+  updateFrontDish();
+
+  // WhatsApp float button: dismiss tooltip after first interaction
+  var waBtn = document.getElementById('waFloat');
+  if (waBtn) {
+    waBtn.addEventListener('click', function(){ waBtn.classList.add('wa-clicked'); });
+  }
+
+  // ── Promo Banner — now loaded from Supabase ──
+  var DEFAULT_BANNERS = [
+    { tag:'Limited Offer', headline:'10% Off Your First Order', sub:'Use code CASHEW10 at checkout. Valid this week only.', badge:'Save 10%', style:'promo-slide-1', img:'https://images.unsplash.com/photo-1573555657105-47a0bb37c3ea?auto=format&fit=crop&w=1200&h=500&q=80', imgAlt:'Classic Roasted Cashews' },
+    { tag:'Free Delivery', headline:'Free Shipping on Orders Over £30', sub:'Get your favourite cashews delivered right to your door — no minimum fuss.', badge:'Free Ship', style:'promo-slide-2', img:'https://images.unsplash.com/photo-1729704316432-a2c05221ffd9?auto=format&fit=crop&w=1200&h=500&q=80', imgAlt:'Jumbo Whole Cashews' },
+    { tag:'Bundle Deal', headline:'Buy 2 Packs, Get 1 Free', sub:'Mix and match any three products. Discount applied automatically in cart.', badge:'3 for 2', style:'promo-slide-3', img:'https://images.unsplash.com/photo-1509912760195-4f6cfd8cce2c?auto=format&fit=crop&w=1200&h=500&q=80', imgAlt:'Rosemary & Sea Salt Cashews' },
+    { tag:'Weekend Special', headline:'20% Off Cashew Butter', sub:'Our bestselling smooth cashew butter at its lowest price. This weekend only.', badge:'20% Off', style:'promo-slide-4', img:'https://images.unsplash.com/photo-1580750882617-9ee40463d9f8?auto=format&fit=crop&w=1200&h=500&q=80', imgAlt:'Smooth Cashew Butter' },
+  ];
+  async function getBannersFromSupabase(){
+    try{
+      var res = await sb.from('banners').select('*').order('sort_order', { ascending:true });
+      if(res.error) throw res.error;
+      if(res.data && res.data.length){
+        return res.data.map(function(b){
+          return { tag:b.tag, headline:b.headline, sub:b.sub, badge:b.badge, style:b.style, img:b.img, imgAlt:b.img_alt };
+        });
+      }
+      return DEFAULT_BANNERS;
+    }catch(e){ console.error('Supabase banners fetch failed:', e); return DEFAULT_BANNERS; }
+  }
+  var banners = await getBannersFromSupabase();
+  var promoIndex=0;
+  var promoTimer=null;
+
+  function buildBanner(){
+    var track=document.getElementById('promoTrack');
+    var dots=document.getElementById('promoDots');
+    if(!track||!dots) return;
+    track.innerHTML=''; dots.innerHTML='';
+    banners.forEach(function(b,i){
+      var slide=document.createElement('div');
+      slide.className='promo-slide '+(b.style||'promo-slide-1');
+      slide.innerHTML=
+        (b.img ? '<img class="promo-slide-bg" src="'+b.img+'" alt="'+(b.imgAlt||'')+'" loading="lazy"/>' : '<div class="promo-slide-bg" style="background:#2A2420;"></div>')+
+        '<div class="promo-slide-overlay"></div>'+
+        '<div class="promo-slide-content">'+
+          '<div class="promo-text">'+
+            '<div class="promo-tag">'+(b.tag||'Offer')+'</div>'+
+            '<div class="promo-headline">'+(b.headline||'')+'</div>'+
+            '<div class="promo-sub">'+(b.sub||'')+'</div>'+
+          '</div>'+
+          '<div class="promo-badge">'+(b.badge||'')+'</div>'+
+        '</div>';
+      track.appendChild(slide);
+      var dot=document.createElement('button');
+      dot.className='promo-dot'+(i===0?' active':'');
+      dot.addEventListener('click',function(){ goPromo(i); });
+      dots.appendChild(dot);
+    });
+    goPromo(0);
+  }
+
+  function goPromo(idx){
+    promoIndex=((idx%banners.length)+banners.length)%banners.length;
+    document.getElementById('promoTrack').style.transform='translateX(-'+promoIndex*100+'%)';
+    document.querySelectorAll('.promo-dot').forEach(function(d,i){ d.classList.toggle('active',i===promoIndex); });
+    clearInterval(promoTimer);
+    promoTimer=setInterval(function(){ goPromo(promoIndex+1); },5000);
+  }
+
+  document.getElementById('promoLeft').addEventListener('click',function(){ goPromo(promoIndex-1); });
+  document.getElementById('promoRight').addEventListener('click',function(){ goPromo(promoIndex+1); });
+
+  // Touch swipe
+  (function(){
+    var slider=document.getElementById('promoSlider');
+    var startX=0;
+    slider.addEventListener('touchstart',function(e){ startX=e.touches[0].clientX; },{passive:true});
+    slider.addEventListener('touchend',function(e){
+      var dx=e.changedTouches[0].clientX-startX;
+      if(Math.abs(dx)>40){ goPromo(dx<0?promoIndex+1:promoIndex-1); }
+    },{passive:true});
+  })();
+
+  buildBanner();
+
+  } // end initOrbitAndBanners
+  initOrbitAndBanners();
+
+  // ── Live updates: refresh homepage when admin changes products/banners in another tab ──
+  sb.channel('public:products-index')
+    .on('postgres_changes', { event:'*', schema:'public', table:'products' }, function(){
+      location.reload();
+    })
+    .subscribe();
+  sb.channel('public:banners-index')
+    .on('postgres_changes', { event:'*', schema:'public', table:'banners' }, function(){
+      location.reload();
+    })
+    .subscribe();
+
+</script>
+
+<!-- Floating WhatsApp button -->
+<div class="wa-float" id="waFloat">
+  <span class="wa-tooltip">Give your feedback</span>
+  <a href="https://wa.me/442079460958?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20Cashew%20House" target="_blank" rel="noopener" aria-label="Chat with Cashew House on WhatsApp">
+    <span class="wa-pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;">
+      <path d="M16.002 3C9.107 3 3.504 8.6 3.504 15.5c0 2.43.69 4.7 1.884 6.63L3 29l7.06-2.34a12.45 12.45 0 0 0 5.942 1.51h.005c6.894 0 12.497-5.6 12.497-12.5C28.504 8.6 22.901 3 16.002 3Z" fill="#fff"/>
+      <path d="M16.002 3C9.107 3 3.504 8.6 3.504 15.5c0 2.43.69 4.7 1.884 6.63L3 29l7.06-2.34a12.45 12.45 0 0 0 5.942 1.51h.005c6.894 0 12.497-5.6 12.497-12.5C28.504 8.6 22.901 3 16.002 3Z" fill="#25D366" fill-opacity=".06"/>
+      <path d="M22.06 18.18c-.33-.165-1.95-.96-2.252-1.07-.302-.11-.522-.165-.742.165-.22.33-.852 1.07-1.044 1.29-.192.22-.385.247-.715.082-.33-.164-1.392-.513-2.652-1.636-.98-.874-1.642-1.954-1.834-2.284-.192-.33-.02-.508.144-.672.148-.147.33-.385.495-.577.165-.192.22-.33.33-.55.11-.22.055-.412-.027-.577-.082-.165-.742-1.788-1.017-2.448-.268-.642-.54-.555-.742-.565l-.632-.011c-.22 0-.577.082-.879.412-.302.33-1.154 1.128-1.154 2.75 0 1.623 1.182 3.19 1.347 3.41.165.22 2.327 3.554 5.638 4.984.788.34 1.403.543 1.882.695.79.252 1.51.216 2.078.131.634-.095 1.95-.797 2.225-1.567.275-.77.275-1.43.193-1.567-.082-.137-.302-.22-.633-.385Z" fill="#25D366"/>
+    </svg>
+  </a>
+</div>
+
+</body>
+</html>
